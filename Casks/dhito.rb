@@ -1,6 +1,6 @@
 cask "dhito" do
   version "main"
-  sha256 "1f29bf878d3d17bf8461703c30abe5cc558401f9ef77e99f2f90f1926c767264"
+  sha256 "99d32f043ad79622afb0ab42eebb7003c4dd48c252834d2ac9b98fa8c6184189"
 
   # The DMG asset name is not versioned, but the release tag in the path is, so
   # each version resolves to its own immutable URL. Do not switch this to the
