@@ -1,5 +1,5 @@
 cask "dhito" do
-  version "main"
+  version "0.5.6"
   sha256 "99d32f043ad79622afb0ab42eebb7003c4dd48c252834d2ac9b98fa8c6184189"
 
   # The DMG asset name is not versioned, but the release tag in the path is, so
