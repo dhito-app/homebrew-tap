@@ -40,27 +40,27 @@ cask "dhito" do
     "~/Library/WebKit/com.dhito.dhito",
   ]
 
-  # What lands on disk, and what does not. Worth stating explicitly because the
-  # DMG is not the whole story: the chat model is fetched on first use, so disk
-  # use roughly doubles the first time someone opens Chat with Files. The sed in
+  # What lands on disk, and what goes online. Worth stating explicitly because
+  # the DMG is not the whole story: the AI models are fetched on first use and
+  # take more room than the app. Keep in step with dhito.io/privacy. The sed in
   # the release workflow only rewrites the version and sha256 lines above, so
   # this text survives an automated cask bump.
   caveats <<~EOS
-    Dhito runs entirely on your Mac. The search models ship inside the app:
-    Whisper (speech), Florence-2 (vision and OCR), BGE-small-en-v1.5
-    (embeddings) and an MS-MARCO cross-encoder (reranking). Bundled ffmpeg and
-    ffprobe handle media decoding. That is about 1.2 GB installed.
+    Dhito runs its AI on your Mac. The app takes about 1 GB. Its AI models are
+    not included and download once each, the first time they are needed:
+    roughly 3 to 5 GB in total. Most of that is the chat model: 1.3 GB on Macs
+    with less than 16 GB of memory, 2.7 GB on the rest.
 
-    The Qwen3 chat model is not bundled. It downloads on first use of Chat with
-    Files, sized to your machine: ~1.3 GB on Macs with 12 GB RAM or less,
-    ~2.5 GB on 16 GB and above. Search works without it.
+    Your files are never uploaded. Dhito goes online to check your license and
+    updates, download its models, fetch daily currency rates, send an error
+    report after a crash, and send feedback when you choose to. Feedback on
+    unhelpful results includes your search unless you untick "Include query".
+    Details: https://dhito.io/privacy/
 
-    Your files are never uploaded, and no file contents, filenames or search
-    queries are collected. The only outbound request is licence validation.
+    The first pass over a large library can take hours. Files become
+    searchable as each one finishes.
 
-    Indexing runs locally, so the first pass over a large library can take
-    hours. Files become searchable as each one finishes.
-
-    Free for 14 days with no account and no card, then $4.99/month.
+    Free for 14 days with no account and no card, then $4.99 a month, or $99
+    once for one Mac.
   EOS
 end
